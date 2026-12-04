@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b25">
+<title>Campus Brain — Student Knowledge Hub</title>
+<style>
+:root{--ink:#14251f;--muted:#64736c;--green:#167451;--mint:#e7f4ed;--line:#e3eae5;--paper:#f7faf8;--white:#fff;--gold:#f2bd55}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:auto;padding:18px}
+header{background:#102b25;color:white;padding:22px 0 28px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;letter-spacing:.4px;font-size:20px}.brand span{color:#8de0b3}.lang{border:1px solid #54746a;background:transparent;color:white;border-radius:999px;padding:8px 12px}
+.hero{padding:30px 0 12px;max-width:700px}.eyebrow{color:#9be1b9;font-weight:700;font-size:12px;letter-spacing:1.5px}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:10px 0}.hero p{color:#d1e2d9;max-width:590px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--green);color:white;font-weight:700}.btn.light{background:white;color:#12382b}.btn.outline{background:transparent;border:1px solid #cbd8d0;color:var(--ink)}.btn.small{padding:7px 10px;font-size:13px}.btn:focus,input:focus,select:focus,textarea:focus{outline:3px solid #b6e8ce;outline-offset:1px}
+nav{display:flex;gap:8px;overflow:auto;padding:14px 0 5px;position:sticky;top:0;background:var(--paper);z-index:5}
+.tab{white-space:nowrap;border:1px solid var(--line);background:white;padding:9px 13px;border-radius:999px;color:var(--muted);font-weight:650}.tab.active{background:var(--ink);color:white;border-color:var(--ink)}
+main{padding:18px 0 50px}.section{display:none}.section.active{display:block}.heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:10px 0 18px}.heading h2{margin:0;font-size:25px}.sub{color:var(--muted);margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 3px 12px #153d2b08}.card h3{margin:8px 0 5px}.card p{margin:5px 0;color:var(--muted)}.icon{width:38px;height:38px;display:grid;place-items:center;background:var(--mint);border-radius:12px;font-size:20px}.pill{display:inline-block;background:var(--mint);color:#176342;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:13px}.stat b{font-size:23px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:18px;margin:14px 0}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700;color:#43564c}input,select,textarea{width:100%;border:1px solid #d7e1da;border-radius:10px;padding:10px 11px;background:white;color:var(--ink)}textarea{min-height:88px;resize:vertical}.items{display:grid;gap:10px}.item{background:white;border:1px solid var(--line);border-radius:13px;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.item h3{font-size:16px;margin:0 0 4px}.item p{margin:3px 0;color:var(--muted);font-size:13px}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed #cbd8d0;border-radius:14px}
+.chat{height:270px;overflow:auto;background:#f7faf8;border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:10px}.bubble{max-width:88%;padding:10px 12px;border-radius:13px;margin:7px 0;background:white;border:1px solid var(--line)}.bubble.me{margin-left:auto;background:#e7f4ed;border-color:#d2eadb}.chatrow{display:flex;gap:8px}.chatrow input{flex:1}
+footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px}.notice{background:#fff7e5;border:1px solid #f2dfb4;color:#765319;padding:12px;border-radius:12px;font-size:13px;margin:12px 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.shell{padding:14px}.hero{padding-top:23px}.heading{align-items:start;flex-direction:column}}
+@media(max-width:480px){.grid,.stats,.formgrid{grid-template-columns:1fr}.hero h1{font-size:34px}.item{flex-direction:column}.item .btn{align-self:flex-start}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="shell">
+ <div class="top"><div class="brand">🧠 CAMPUS <span>BRAIN</span></div><button class="lang" id="langBtn">አማርኛ</button></div>
+ <div class="hero"><div class="eyebrow" data-i="eyebrow">DBU STUDENT KNOWLEDGE HUB</div><h1 data-i="heroTitle">Learn. Share. Grow.</h1><p data-i="heroDesc">One student-powered space for study resources, peer support and verified opportunities.</p><div class="hero-actions"><button class="btn light" onclick="showTab('notes')" data-i="browse">Explore resources</button><button class="btn" onclick="showTab('tutors')" data-i="help">Find peer support</button></div></div>
+</div></header>
+<div class="shell">
+<nav>
+ <button class="tab active" data-tab="home" data-i="home">Home</button><button class="tab" data-tab="notes" data-i="notes">Study materials</button><button class="tab" data-tab="tutors" data-i="tutors">Peer tutors</button><button class="tab" data-tab="opps" data-i="opps">Opportunities</button><button class="tab" data-tab="assistant" data-i="assistant">Study assistant</button>
+</nav>
+<main>
+<section class="section active" id="home">
+ <div class="heading"><div><h2 data-i="welcome">Welcome to Campus Brain</h2><p class="sub" data-i="welcomeSub">A small start toward a stronger learning community.</p></div><span class="pill">MVP · v1.0</span></div>
+ <div class="stats"><div class="stat"><b id="noteCount">0</b><span data-i="notesAdded">Materials shared</span></div><div class="stat"><b id="tutorCount">0</b><span data-i="tutorAdded">Peer tutors</span></div><div class="stat"><b id="oppCount">0</b><span data-i="oppAdded">Opportunities</span></div></div>
+ <div class="grid">
+  <div class="card"><div class="icon">📚</div><h3 data-i="cardNotes">Study materials</h3><p data-i="cardNotesDesc">Share and discover course notes and learning links.</p><button class="btn small" onclick="showTab('notes')" data-i="open">Open</button></div>
+  <div class="card"><div class="icon">🤝</div><h3 data-i="cardTutors">Peer tutoring</h3><p data-i="cardTutorsDesc">Connect students who can help each other learn.</p><button class="btn small" onclick="showTab('tutors')" data-i="open">Open</button></div>
+  <div class="card"><div class="icon">🏆</div><h3 data-i="cardOpps">Opportunities</h3><p data-i="cardOppsDesc">Keep useful scholarship and training links in one place.</p><button class="btn small" onclick="showTab('opps')" data-i="open">Open</button></div>
+ </div>
+ <div class="notice" data-i="privacy">Demo note: information you add is saved only in this browser on this device. It is not yet shared with other students.</div>
+</section>
+<section class="section" id="notes">
+ <div class="heading"><div><h2 data-i="notesTitle">Study materials</h2><p class="sub" data-i="notesSub">Add a title and a link to a resource you are allowed to share.</p></div></div>
+ <div class="panel"><form id="noteForm" class="formgrid">
+  <div class="field"><label data-i="course">Course / subject</label><input name="course" required placeholder="e.g. Introduction to Economics"></div>
+  <div class="field"><label data-i="year">Year / level</label><select name="year"><option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option><option>All years</option></select></div>
+  <div class="field full"><label data-i="resourceTitle">Resource title</label><input name="title" required placeholder="Lecture summary, revision guide..."></div>
+  <div class="field full"><label data-i="link">Resource link (Google Drive, website, etc.)</label><input name="url" type="url" required placeholder="https://..."></div>
+  <div class="field full"><button class="btn" data-i="addResource">Add resource</button></div>
+ </form></div><div class="items" id="noteList"></div>
+</section>
+<section class="section" id="tutors">
+ <div class="heading"><div><h2 data-i="tutorTitle">Peer tutor directory</h2><p class="sub" data-i="tutorSub">Offer help in a subject or find a student who can support you.</p></div></div>
+ <div class="panel"><form id="tutorForm" class="formgrid">
+  <div class="field"><label data-i="studentName">Display name</label><input name="name" required placeholder="First name or nickname"></div>
+  <div class="field"><label data-i="department">Department</label><input name="dept" required placeholder="Your department"></div>
+  <div class="field"><label data-i="subject">Subject you can help with</label><input name="subject" required placeholder="e.g. Mathematics"></div>
+  <div class="field"><label data-i="contact">Contact (Telegram username)</label><input name="contact" required placeholder="@username"></div>
+  <div class="field full"><label data-i="availability">Availability / short note</label><input name="availability" placeholder="e.g. Weekends, beginner level"></div>
+  <div class="field full"><button class="btn" data-i="joinTutor">Join tutor directory</button></div>
+ </form></div><div class="items" id="tutorList"></div>
+</section>
+<section class="section" id="opps">
+ <div class="heading"><div><h2 data-i="oppTitle">Opportunities board</h2><p class="sub" data-i="oppSub">Save useful opportunities with their official source link.</p></div></div>
+ <div class="panel"><form id="oppForm" class="formgrid">
+  <div class="field"><label data-i="oppName">Opportunity name</label><input name="name" required placeholder="Scholarship / internship / training"></div>
+  <div class="field"><label data-i="deadline">Deadline (if known)</label><input name="deadline" placeholder="e.g. 30 June 2026"></div>
+  <div class="field full"><label data-i="officialLink">Official information link</label><input name="url" type="url" required placeholder="https://..."></div>
+  <div class="field full"><button class="btn" data-i="addOpp">Add opportunity</button></div>
+ </form></div><div class="items" id="oppList"></div>
+</section>
+<section class="section" id="assistant">
+ <div class="heading"><div><h2 data-i="assistantTitle">Study assistant</h2><p class="sub" data-i="assistantSub">A simple offline study helper prototype.</p></div></div>
+ <div class="notice" data-i="assistantNotice">This first version is not connected to a live AI model. It gives basic study prompts; do not rely on it for verified academic answers.</div>
+ <div class="panel"><div class="chat" id="chat"><div class="bubble" data-i="chatWelcome">Hi! Ask me how to plan your study, make revision notes, or prepare for an exam.</div></div><form class="chatrow" id="chatForm"><input id="chatInput" required placeholder="Type your study question..."><button class="btn" data-i="send">Send</button></form></div>
+</section>
+</main>
+<footer><div data-i="footer">Campus Brain is an independent student prototype. Confirm university notices and opportunities from official sources.</div></footer>
+</div>
+<script>
+const translations={
+en:{eyebrow:"DBU STUDENT KNOWLEDGE HUB",heroTitle:"Learn. Share. Grow.",heroDesc:"One student-powered space for study resources, peer support and verified opportunities.",browse:"Explore resources",help:"Find peer support",home:"Home",notes:"Study materials",tutors:"Peer tutors",opps:"Opportunities",assistant:"Study assistant",welcome:"Welcome to Campus Brain",welcomeSub:"A small start toward a stronger learning community.",notesAdded:"Materials shared",tutorAdded:"Peer tutors",oppAdded:"Opportunities",cardNotes:"Study materials",cardNotesDesc:"Share and discover course notes and learning links.",cardTutors:"Peer tutoring",cardTutorsDesc:"Connect students who can help each other learn.",cardOpps:"Opportunities",cardOppsDesc:"Keep useful scholarship and training links in one place.",open:"Open",privacy:"Demo note: information you add is saved only in this browser on this device. It is not yet shared with other students.",notesTitle:"Study materials",notesSub:"Add a title and a link to a resource you are allowed to share.",course:"Course / subject",year:"Year / level",resourceTitle:"Resource title",link:"Resource link (Google Drive, website, etc.)",addResource:"Add resource",tutorTitle:"Peer tutor directory",tutorSub:"Offer help in a subject or find a student who can support you.",studentName:"Display name",department:"Department",subject:"Subject you can help with",contact:"Contact (Telegram username)",availability:"Availability / short note",joinTutor:"Join tutor directory",oppTitle:"Opportunities board",oppSub:"Save useful opportunities with their official source link.",oppName:"Opportunity name",deadline:"Deadline (if known)",officialLink:"Official information link",addOpp:"Add opportunity",assistantTitle:"Study assistant",assistantSub:"A simple offline study helper prototype.",assistantNotice:"This first version is not connected to a live AI model. It gives basic study prompts; do not rely on it for verified academic answers.",chatWelcome:"Hi! Ask me how to plan your study, make revision notes, or prepare for an exam.",send:"Send",footer:"Campus Brain is an independent student prototype. Confirm university notices and opportunities from official sources.",remove:"Delete",emptyNotes:"No study materials yet. Add the first one above.",emptyTutors:"No peer tutors yet. Be the first to join.",emptyOpps:"No opportunities yet. Add a verified one above.",askStudy:"Try: 'help me plan for an exam' or 'how do I make revision notes?'",botPlan:"Try this study plan: 1) Write the topics you need to cover. 2) Break them into 25-minute focus sessions. 3) Take a 5-minute break after each session. 4) Test yourself without looking at your notes. 5) Review difficult topics the next day.",botNotes:"For revision notes: identify the main idea, list 3–5 key points, add one example, write down unfamiliar terms, and finish with 2 questions to test yourself.",botExam:"For exam preparation: check the exam scope, make a realistic timetable, practise past questions, explain concepts in your own words, and sleep well before the exam.",botDefault:"I’m a basic demo assistant, not a live AI. Try asking about study planning, revision notes, or exam preparation."},
+am:{eyebrow:"የDBU ተማሪዎች የእውቀት መድረክ",heroTitle:"ተማር። አካፍል። እደግ።",heroDesc:"የትምህርት መርጃዎችን፣ የተማሪ ለተማሪ እገዛንና የተረጋገጡ እድሎችን በአንድ ቦታ የሚያገናኝ መድረክ።",browse:"መርጃዎችን ተመልከት",help:"የተማሪ እገዛ ፈልግ",home:"መነሻ",notes:"የትምህርት መርጃዎች",tutors:"የተማሪ አስተማሪዎች",opps:"እድሎች",assistant:"የትምህርት ረዳት",welcome:"ወደ Campus Brain እንኳን በደህና መጡ",welcomeSub:"ጠንካራ የመማር ማኅበረሰብ ለመፍጠር ትንሽ ጅማሬ።",notesAdded:"የተጋሩ መርጃዎች",tutorAdded:"የተማሪ አስተማሪዎች",oppAdded:"እድሎች",cardNotes:"የትምህርት መርጃዎች",cardNotesDesc:"የኮርስ ኖቶችንና የመማሪያ ሊንኮችን አጋራ።",cardTutors:"የተማሪ ለተማሪ እገዛ",cardTutorsDesc:"እርስ በርስ መማር የሚችሉ ተማሪዎችን አገናኝ።",cardOpps:"እድሎች",cardOppsDesc:"የስኮላርሺፕና የስልጠና ሊንኮችን በአንድ ቦታ አስቀምጥ።",open:"ክፈት",privacy:"ማስታወሻ፦ የምታስገቢው መረጃ በዚህ መሣሪያና ብራውዘር ውስጥ ብቻ ይቀመጣል። እስካሁን ከሌሎች ተማሪዎች ጋር አይጋራም።",notesTitle:"የትምህርት መርጃዎች",notesSub:"ለማጋራት ፈቃድ ያለህን መርጃ ርዕስና ሊንክ አስገባ።",course:"ኮርስ / ትምህርት",year:"ዓመት / ደረጃ",resourceTitle:"የመርጃው ርዕስ",link:"የመርጃ ሊንክ",addResource:"መርጃ ጨምር",tutorTitle:"የተማሪ አስተማሪዎች ዝርዝር",tutorSub:"በምታውቀው ትምህርት እርዳ ወይም እርዳታ የሚሰጥህን ተማሪ ፈልግ።",studentName:"የሚታይ ስም",department:"የትምህርት ክፍል",subject:"ልትረዳበት የምትችለው ትምህርት",contact:"መገኛ (Telegram username)",availability:"የምትገኝበት ጊዜ / አጭር መልዕክት",joinTutor:"ወደ ዝርዝሩ ግባ",oppTitle:"የእድሎች ማስታወቂያ",oppSub:"ጠቃሚ እድሎችን ከኦፊሴላዊ ሊንካቸው ጋር አስቀምጥ።",oppName:"የእድሉ ስም",deadline:"የመጨረሻ ቀን (ካወቅህ)",officialLink:"ኦፊሴላዊ የመረጃ ሊንክ",addOpp:"እድል ጨምር",assistantTitle:"የትምህርት ረዳት",assistantSub:"በኢንተርኔት ሳይገናኝ የሚሰራ ቀላል የሙከራ ረዳት።",assistantNotice:"ይህ የመጀመሪያ ስሪት ከቀጥታ AI ጋር አልተገናኘም። መሰረታዊ የጥናት ምክሮችን ብቻ ይሰጣል።",chatWelcome:"ሰላም! የጥናት እቅድ ማውጣት፣ ኖት ማዘጋጀት ወይም ለፈተና መዘጋጀት እንዴት እንደሚቻል ጠይቂኝ።",send:"ላክ",footer:"Campus Brain የተማሪዎች የሙከራ ፕሮጀክት ነው። የዩኒቨርሲቲ ማስታወቂያዎችንና እድሎችን ከኦፊሴላዊ ምንጮች አረጋግጡ።",remove:"ሰርዝ",emptyNotes:"ገና መርጃ አልተጨመረም። የመጀመሪያውን ጨምር።",emptyTutors:"ገና አስተማሪ አልተመዘገበም። የመጀመሪያው ሁን።",emptyOpps:"ገና እድል አልተጨመረም። የተረጋገጠ እድል ጨምር።",askStudy:"ምሳሌ፦ 'ለፈተና የጥናት እቅድ እርዳኝ' ወይም 'ኖት እንዴት ላዘጋጅ?'",botPlan:"ይህን የጥናት እቅድ ሞክሪ፦ 1) ማጥናት ያለብሽን ርዕሶች ዘርዝሪ። 2) በ25 ደቂቃ የትኩረት ክፍሎች ከፋፍዪ። 3) ከእያንዳንዱ በኋላ 5 ደቂቃ እረፍት ውሰጂ። 4) ኖትሽን ሳታይ ራስሽን ፈትኚ። 5) አስቸጋሪውን በሚቀጥለው ቀን ድገሚ።",botNotes:"ለኖት፦ ዋናውን ሃሳብ ለይ፣ 3–5 ቁልፍ ነጥቦችን ዘርዝሪ፣ አንድ ምሳሌ ጨምሪ፣ ያልገቡሽን ቃላት ጻፊ፣ በመጨረሻ ራስሽን ለመፈተን 2 ጥያቄዎች አዘጋጂ።",botExam:"ለፈተና ዝግጅት፦ የፈተናውን ወሰን አረጋግጪ፣ ተግባራዊ የጊዜ ሰሌዳ አውጪ፣ ያለፉ ጥያቄዎችን ሞክሪ፣ ሃሳቦችን በራስሽ ቃል አብራሪ፣ ከፈተና በፊት በቂ እንቅልፍ ውሰጂ።",botDefault:"እኔ መሰረታዊ የሙከራ ረዳት ነኝ፤ ቀጥታ AI አይደለሁም። ስለ ጥናት እቅድ፣ ኖት ወይም ፈተና ዝግጅት ጠይቂ።"}
+};
+let lang='en'; const keys=['notes','tutors','opps'];
+const store={notes:[],tutors:[],opps:[]};
+function load(){keys.forEach(k=>{try{store[k]=JSON.parse(localStorage.getItem('cb_'+k)||'[]')}catch(e){store[k]=[]}});render()}
+function save(k){localStorage.setItem('cb_'+k,JSON.stringify(store[k]));render()}
+function t(k){return translations[lang][k]||translations.en[k]||k}
+function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:document.querySelector('nav').offsetTop-5,behavior:'smooth'})}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function setLang(){document.documentElement.lang=lang==='am'?'am':'en';document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(translations[lang][k])el.textContent=translations[lang][k]});document.getElementById('langBtn').textContent=lang==='en'?'አማርኛ':'English';document.getElementById('chatInput').placeholder=t('askStudy');render()}
+document.getElementById('langBtn').onclick=()=>{lang=lang==='en'?'am':'en';setLang()};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function list(k,empty,make){const el=document.getElementById(k+'List');el.innerHTML=store[k].length?store[k].map((x,i)=>make(x,i)).join(''):`<div class="empty">${t(empty)}</div>`}
+function del(k,i){store[k].splice(i,1);save(k)}
+function render(){
+ document.getElementById('noteCount').textContent=store.notes.length;document.getElementById('tutorCount').textContent=store.tutors.length;document.getElementById('oppCount').textContent=store.opps.length;
+ list('notes','emptyNotes',(x,i)=>`<div class="item"><div><h3>${esc(x.title)}</h3><p>${esc(x.course)} · ${esc(x.year)}</p><a href="${esc(x.url)}" target="_blank" rel="noopener">Open resource ↗</a></div><button class="btn outline small" onclick="del('notes',${i})">${t('remove')}</button></div>`);
+ list('tutors','emptyTutors',(x,i)=>`<div class="item"><div><h3>${esc(x.name)} <span class="pill">${esc(x.subject)}</span></h3><p>${esc(x.dept)} · ${esc(x.availability||'')}</p><p>Contact: ${esc(x.contact)}</p></div><button class="btn outline small" onclick="del('tutors',${i})">${t('remove')}</button></div>`);
+ list('opps','emptyOpps',(x,i)=>`<div class="item"><div><h3>${esc(x.name)}</h3><p>${esc(x.deadline||'Deadline not listed')}</p><a href="${esc(x.url)}" target="_blank" rel="noopener">Official source ↗</a></div><button class="btn outline small" onclick="del('opps',${i})">${t('remove')}</button></div>`);
+}
+function formData(form){return Object.fromEntries(new FormData(form).entries())}
+document.getElementById('noteForm').onsubmit=e=>{e.preventDefault();store.notes.unshift(formData(e.target));e.target.reset();save('notes')};
+document.getElementById('tutorForm').onsubmit=e=>{e.preventDefault();store.tutors.unshift(formData(e.target));e.target.reset();save('tutors')};
+document.getElementById('oppForm').onsubmit=e=>{e.preventDefault();store.opps.unshift(formData(e.target));e.target.reset();save('opps')};
+document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const input=document.getElementById('chatInput'),q=input.value.toLowerCase();const chat=document.getElementById('chat');const user=document.createElement('div');user.className='bubble me';user.textContent=input.value;chat.appendChild(user);let answer=t('botDefault');if(/plan|schedule|ጥናት እቅድ|እቅድ/.test(q))answer=t('botPlan');else if(/note|revision|ኖት/.test(q))answer=t('botNotes');else if(/exam|test|ፈተና/.test(q))answer=t('botExam');const bot=document.createElement('div');bot.className='bubble';bot.textContent=answer;chat.appendChild(bot);input.value='';chat.scrollTop=chat.scrollHeight};
+load();setLang();
+</script>
+</body></html>
